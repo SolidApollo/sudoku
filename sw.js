@@ -1,5 +1,5 @@
 // Offline-Unterstützung: zeigt sofort die gespeicherte Version und holt im Hintergrund Updates.
-const CACHE = "sudoku-v2";
+const CACHE = "sudoku-v3";
 const FILES = ["./", "index.html", "puzzles.js", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
