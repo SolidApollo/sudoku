@@ -65,6 +65,13 @@
   .section-title { font-size: 17px; color: var(--muted); margin: 10px 0 -4px; text-align: center; }
   .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .diff-grid .big-btn { min-height: 74px; }
+  .diff-grid .big-btn.locked { background: #eee8dc; color: var(--muted); border-style: dashed; }
+  .diff-grid .big-btn.locked small { opacity: 1; font-size: 14px; display: flex; align-items: center; gap: 4px; }
+  .diff-grid .big-btn.unlocked-new { animation: glow 1.6s ease 3; }
+  @keyframes glow { 50% { box-shadow: 0 0 0 6px rgba(47, 95, 179, .35); } }
+  .toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: #fff;
+    padding: 14px 20px; border-radius: 14px; font-size: 18px; z-index: 30; display: none; text-align: center; max-width: 90vw; }
+  .toast.active { display: block; }
   .row-links { display: flex; gap: 10px; }
   .row-links .big-btn { font-size: 18px; min-height: 54px; }
 
@@ -179,7 +186,9 @@
       <button class="big-btn" data-diff="easy">Leicht</button>
       <button class="big-btn" data-diff="medium">Mittel</button>
       <button class="big-btn" data-diff="hard">Schwer</button>
-      <button class="big-btn" data-diff="expert">Sehr schwer</button>
+      <button class="big-btn" data-diff="expert">Experte</button>
+      <button class="big-btn" data-diff="master">Meister</button>
+      <button class="big-btn" data-diff="extreme">Extrem</button>
     </div>
 
     <div class="row-links" style="margin-top:8px">
@@ -275,18 +284,23 @@
   </div>
 </div>
 
+<div class="toast" id="toast"></div>
 <div class="loading" id="loading">Neues Rätsel wird gemischt …</div>
 
+<script src="puzzles.js"></script>
 <script>
 "use strict";
 /* =========================================================
    Sudoku-Logik
    ========================================================= */
+// Freischalten: "need" gelöste Spiele der Stufe davor
 const DIFFS = {
-  easy:   { name: "Leicht",      clues: 38, logic: true  },
-  medium: { name: "Mittel",      clues: 31, logic: true  },
-  hard:   { name: "Schwer",      clues: 26, logic: false },
-  expert: { name: "Sehr schwer", clues: 22, logic: false },
+  easy:    { name: "Leicht",  prev: null,     need: 0 },
+  medium:  { name: "Mittel",  prev: null,     need: 0 },
+  hard:    { name: "Schwer",  prev: "medium", need: 5 },
+  expert:  { name: "Experte", prev: "hard",   need: 5 },
+  master:  { name: "Meister", prev: "expert", need: 5 },
+  extreme: { name: "Extrem",  prev: "master", need: 5 },
 };
 const ROW = i => Math.floor(i / 9), COL = i => i % 9, BOX = i => Math.floor(ROW(i) / 3) * 3 + Math.floor(COL(i) / 3);
 const UNITS = [];
@@ -342,45 +356,30 @@ function solve(grid, limit, random) {
   return { count, solution: first };
 }
 
-// Prüft, ob das Rätsel nur mit einfachen Schritten (Einzelkandidaten) lösbar ist
-function solvableBySingles(grid) {
-  const g = grid.slice();
+// Nimmt ein geprüftes Rätsel aus der Sammlung (puzzles.js) und verwandelt es zufällig:
+// Ziffern tauschen, Zeilen/Spalten innerhalb der Blöcke und Blockreihen mischen, evtl. spiegeln.
+// Das ändert weder Lösbarkeit noch Schwierigkeit, sieht aber jedes Mal neu aus.
+function generate(diffKey) {
+  const bank = PUZZLES[diffKey], count = bank.length / 81;
   for (;;) {
-    let progress = false;
-    const cand = new Array(81).fill(0);
-    for (let i = 0; i < 81; i++) {
-      if (g[i]) continue;
-      let used = 0;
-      for (const p of PEERS[i]) if (g[p]) used |= 1 << g[p];
-      cand[i] = ALL & ~used;
-      if (!cand[i]) return false;
-      if (popcount(cand[i]) === 1) { g[i] = 31 - Math.clz32(cand[i]); progress = true; }
+    const k = Math.floor(Math.random() * count);
+    const src = [...bank.substr(k * 81, 81)].map(ch => ch === "." ? 0 : +ch);
+    const map = [0, ...shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9])];
+    const order = () => shuffle([0, 1, 2]).flatMap(b => shuffle([0, 1, 2]).map(r => b * 3 + r));
+    const rows = order(), cols = order(), flip = Math.random() < 0.5;
+    const puzzle = new Array(81);
+    for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) {
+      const v = src[rows[r] * 9 + cols[c]];
+      puzzle[flip ? c * 9 + r : r * 9 + c] = map[v];
     }
-    if (progress) continue;
-    for (const u of UNITS) {
-      for (let d = 1; d <= 9; d++) {
-        const bit = 1 << d; let spot = -1, n = 0, placed = false;
-        for (const i of u) { if (g[i] === d) { placed = true; break; } if (!g[i] && (cand[i] & bit)) { spot = i; n++; } }
-        if (!placed && n === 1) { g[spot] = d; progress = true; }
-      }
-      if (progress) break;
-    }
-    if (!progress) return g.every(v => v);
+    const res = solve(puzzle, 2);           // nochmalige Sicherheitsprüfung: genau eine Lösung
+    if (res.count === 1) return { puzzle, solution: res.solution };
   }
 }
 
-function generate(diffKey) {
-  const D = DIFFS[diffKey];
-  const solution = solve(new Array(81).fill(0), 1, true).solution;
-  const puzzle = solution.slice();
-  let clues = 81;
-  for (const i of shuffle([...Array(81).keys()])) {
-    if (clues <= D.clues) break;
-    const v = puzzle[i]; puzzle[i] = 0;
-    if (solve(puzzle, 2).count !== 1 || (D.logic && !solvableBySingles(puzzle))) puzzle[i] = v;
-    else clues--;
-  }
-  return { puzzle, solution };
+function isUnlocked(diff) {
+  const D = DIFFS[diff];
+  return !D.prev || settings.unlockAll || ((stats[D.prev] || {}).solved || 0) >= D.need;
 }
 
 /* =========================================================
@@ -397,6 +396,7 @@ let history = [];
 let sel = -1;
 let notesMode = false;
 let lastTick = 0;
+let justUnlocked = [];
 
 function saveGame() { if (game) save(KEY_GAME, game); }
 
@@ -436,7 +436,17 @@ function fmtTime(s) {
   return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(sec).padStart(2, "0");
 }
 
+const LOCK_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 function updateHome() {
+  document.querySelectorAll("[data-diff]").forEach(b => {
+    const k = b.dataset.diff, D = DIFFS[k], open = isUnlocked(k);
+    b.classList.toggle("locked", !open);
+    if (open) b.textContent = D.name;
+    else {
+      const left = D.need - ((stats[D.prev] || {}).solved || 0);
+      b.innerHTML = `${D.name}<small>${LOCK_SVG} noch ${left} × ${DIFFS[D.prev].name}</small>`;
+    }
+  });
   const hasGame = game && !game.done;
   $("btn-continue").style.display = hasGame ? "" : "none";
   if (hasGame) {
@@ -503,6 +513,7 @@ function updateMeta() {
    ========================================================= */
 function newGame(diff) {
   $("loading").classList.add("active");
+  $("toast").classList.remove("active");
   setTimeout(() => {
     const { puzzle, solution } = generate(diff);
     game = { diff, puzzle, solution, values: puzzle.slice(), notes: new Array(81).fill(0),
@@ -598,8 +609,10 @@ function afterChange() {
 function win() {
   game.done = true;
   sel = -1;
+  const lockedBefore = Object.keys(DIFFS).filter(k => !isUnlocked(k));
   const s = stats[game.diff] = stats[game.diff] || { started: 0, solved: 0, best: null };
   s.solved++;
+  justUnlocked = lockedBefore.filter(k => isUnlocked(k));
   const newBest = game.hints === 0 && (s.best == null || game.elapsed < s.best);
   if (newBest) s.best = Math.floor(game.elapsed);
   save(KEY_STATS, stats);
@@ -608,6 +621,11 @@ function win() {
   let txt = `${DIFFS[game.diff].name} gelöst in ${fmtTime(game.elapsed)}.`;
   if (newBest && s.solved > 1) txt += " Neue Bestzeit!";
   txt += ` Insgesamt schon ${s.solved} × ${DIFFS[game.diff].name} gelöst.`;
+  if (justUnlocked.length) txt += ` Neu freigeschaltet: ${justUnlocked.map(k => DIFFS[k].name).join(", ")}!`;
+  else {
+    const next = Object.keys(DIFFS).find(k => DIFFS[k].prev === game.diff && !isUnlocked(k));
+    if (next) { const left = DIFFS[next].need - s.solved; txt += ` Noch ${left} × ${DIFFS[game.diff].name}, dann ist ${DIFFS[next].name} frei.`; }
+  }
   $("win-text").textContent = txt;
   setTimeout(() => openDlg("dlg-win"), 500);
 }
@@ -629,6 +647,11 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) saveG
 let pendingDiff = null;
 document.querySelectorAll("[data-diff]").forEach(b => b.addEventListener("click", () => {
   const diff = b.dataset.diff;
+  if (!isUnlocked(diff)) {
+    const D = DIFFS[diff], left = D.need - ((stats[D.prev] || {}).solved || 0);
+    toast(`${D.name} wird frei, wenn du noch ${left} × ${DIFFS[D.prev].name} gelöst hast.`);
+    return;
+  }
   if (game && !game.done && game.values.some((v, i) => v && !game.puzzle[i])) { pendingDiff = diff; openDlg("dlg-confirm"); }
   else newGame(diff);
 }));
@@ -641,7 +664,15 @@ $("t-erase").onclick = erase;
 $("t-notes").onclick = () => { notesMode = !notesMode; render(); };
 $("t-hint").onclick = hint;
 $("win-new").onclick = () => { closeDlg("dlg-win"); newGame(game.diff); };
-$("win-home").onclick = () => { closeDlg("dlg-win"); show("home"); };
+$("win-home").onclick = () => { closeDlg("dlg-win"); show("home"); highlightUnlocked(); };
+function highlightUnlocked() {
+  for (const k of justUnlocked) document.querySelector(`[data-diff="${k}"]`).classList.add("unlocked-new");
+  justUnlocked = [];
+}
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("active");
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("active"), 3000);
+}
 
 function syncSwitches() { document.querySelectorAll("[data-set]").forEach(s => s.classList.toggle("on", !!settings[s.dataset.set])); }
 document.querySelectorAll("[data-set]").forEach(s => s.addEventListener("click", () => {
@@ -680,6 +711,16 @@ document.addEventListener("keydown", e => {
       sel = r * 9 + c;
     }
     render(); e.preventDefault();
+  }
+});
+
+/* Geheim für Luca: 7 × aufs Logo tippen schaltet alle Stufen frei (nochmal 7 × sperrt wieder) */
+let logoTaps = 0, logoTimer;
+document.querySelector(".logo").addEventListener("click", () => {
+  logoTaps++; clearTimeout(logoTimer); logoTimer = setTimeout(() => logoTaps = 0, 2000);
+  if (logoTaps >= 7) {
+    logoTaps = 0; settings.unlockAll = !settings.unlockAll; save(KEY_SET, settings); updateHome();
+    toast(settings.unlockAll ? "Alle Stufen freigeschaltet" : "Freischalten wieder normal");
   }
 });
 
