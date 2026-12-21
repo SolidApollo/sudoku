@@ -11,3 +11,9 @@ Alles steckt in `index.html`, `sw.js` sorgt für den Offline-Betrieb. Nach Ände
 Stufen: Leicht/Mittel nur Singles, Schwer braucht Paare/Locked Candidates, Experte Tripel/X-Wing, Meister XY-Wing/Swordfish, Extrem Coloring/XY-Ketten. Freischalten: je 5 gelöste Spiele der Stufe davor. Pro Rätsel gibt es höchstens 3 Tipps. 7 × aufs Logo tippen schaltet zum Testen alles frei.
 
 Neu erzeugen: `node tools/gen.js hard 150 /tmp/h1.json` (mehrfach parallel), `node tools/gen.js easy 40 /tmp/e.json`, dann `node tools/build.js puzzles.js`.
+
+## Persönlicher Link
+
+`?fuer=Name` am Link (z. B. `https://solidapollo.github.io/sudoku/?fuer=Mama`) setzt die Begrüßung. Die QR-Karten macht `python3 tools/qr.py Mama`. Der Name lässt sich auch in den Einstellungen ändern.
+
+Tagesrätsel: aus dem Datum berechnet, also auf allen Geräten gleich (Mo–Fr Mittel, Sa/So Schwer).

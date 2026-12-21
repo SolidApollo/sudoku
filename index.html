@@ -14,24 +14,45 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
+  /* Farbthemen: warm (Standard), blau, grün – jeweils hell und dunkel */
   :root {
-    --bg: #f6f1e7;
-    --card: #fffdf8;
-    --ink: #2b2a28;
-    --muted: #7a7468;
-    --user: #2f5fb3;
-    --wrong: #c8372d;
-    --wrong-bg: #fbe3e0;
-    --sel: #b9d1f5;
-    --peer: #e8eef7;
-    --same: #cddcf3;
-    --thin: #cfc8ba;
-    --thick: #3a3833;
-    --accent: #2f5fb3;
-    --btn: #ffffff;
-    --btn-border: #e2dccf;
+    --k: 1;
+    --bg: #f6f1e7; --card: #fffdf8; --ink: #2b2a28; --muted: #7a7468;
+    --user: #2f5fb3; --accent: #2f5fb3; --on-accent: #ffffff; --hint: #2e7d4f;
+    --wrong: #c8372d; --wrong-bg: #fbe3e0;
+    --sel: #b9d1f5; --peer: #e8eef7; --same: #cddcf3;
+    --thin: #cfc8ba; --thick: #3a3833;
+    --btn: #ffffff; --btn-border: #e2dccf; --locked: #eee8dc; --switch-off: #d6d0c4;
     --ok: #2e7d4f;
   }
+  :root[data-color="blue"] {
+    --bg: #edf2f8; --card: #fbfdff; --muted: #66707c; --thin: #c6d0dc; --thick: #2f3a47; --ink: #222a33;
+    --btn-border: #d5dee9; --locked: #e2e9f1; --switch-off: #c9d2dd; --peer: #e2eaf5;
+  }
+  :root[data-color="green"] {
+    --bg: #eef3ea; --card: #fcfdfa; --muted: #6b7466; --thin: #c9d3c3; --thick: #2f3a2d; --ink: #262c24;
+    --user: #2e7d4f; --accent: #2e7d4f; --hint: #a8640c;
+    --sel: #c3e2c9; --peer: #e6efe3; --same: #d0e6d3;
+    --btn-border: #d7e0d2; --locked: #e3eadf; --switch-off: #c8d1c3; --ok: #2e7d4f;
+  }
+  :root[data-dark] {
+    --bg: #1d1c1a; --card: #272623; --ink: #ece8df; --muted: #a39d91;
+    --user: #8fb3f0; --accent: #8fb3f0; --on-accent: #111722; --hint: #7fd19c;
+    --wrong: #ff8a7e; --wrong-bg: #4a2724;
+    --sel: #33496c; --peer: #2d3038; --same: #3a4c6c;
+    --thin: #45423d; --thick: #d6d0c4;
+    --btn: #2d2c29; --btn-border: #45423d; --locked: #24231f; --switch-off: #55524c; --ok: #5cbf80;
+  }
+  :root[data-dark][data-color="blue"] {
+    --bg: #161b22; --card: #1f2630; --btn: #232b36; --btn-border: #36414f; --thin: #36414f; --locked: #1b2129; --muted: #9aa6b4; --ink: #e6edf5;
+  }
+  :root[data-dark][data-color="green"] {
+    --bg: #171c16; --card: #20271f; --btn: #252c24; --btn-border: #3a4637; --thin: #3a4637; --locked: #1c2219; --muted: #9eaa98; --ink: #e8efe4;
+    --user: #7fd19c; --accent: #7fd19c; --on-accent: #10200f; --hint: #f0b25a;
+    --sel: #2f5a3b; --peer: #283127; --same: #35503b;
+  }
+  :root[data-fs="1"] { --k: 1.15; }
+  :root[data-fs="2"] { --k: 1.3; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; }
   body {
@@ -57,39 +78,40 @@
   .logo span:nth-child(3n) { border-right: 0; } .logo span:nth-child(n+7) { border-bottom: 0; }
   .logo .u { color: var(--user); }
   h1 { text-align: center; font-size: 40px; margin: 0; letter-spacing: 0.5px; }
-  .greeting { text-align: center; color: var(--muted); font-size: 18px; margin: -6px 0 8px; }
+  .greeting { text-align: center; color: var(--accent); font-size: calc(22px * var(--k)); font-weight: 700; margin: -4px 0 0; }
+  .byline { text-align: center; color: var(--muted); font-size: calc(16px * var(--k)); margin: -6px 0 8px; }
   .big-btn { width: 100%; min-height: 64px; border-radius: 16px; border: 2px solid var(--btn-border);
-    background: var(--btn); font-size: 22px; font-weight: 600; padding: 10px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .big-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .big-btn small { font-size: 15px; font-weight: 400; opacity: 0.85; margin-top: 2px; }
-  .section-title { font-size: 17px; color: var(--muted); margin: 10px 0 -4px; text-align: center; }
+    background: var(--btn); font-size: calc(22px * var(--k)); font-weight: 600; padding: 10px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .big-btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .big-btn small { font-size: calc(15px * var(--k)); font-weight: 400; opacity: 0.85; margin-top: 2px; }
+  .section-title { font-size: calc(17px * var(--k)); color: var(--muted); margin: 10px 0 -4px; text-align: center; }
   .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .diff-grid .big-btn { min-height: 74px; }
-  .diff-grid .big-btn.locked { background: #eee8dc; color: var(--muted); border-style: dashed; }
-  .diff-grid .big-btn.locked small { opacity: 1; font-size: 14px; display: flex; align-items: center; gap: 4px; }
+  .diff-grid .big-btn.locked { background: var(--locked); color: var(--muted); border-style: dashed; }
+  .diff-grid .big-btn.locked small { opacity: 1; font-size: calc(14px * var(--k)); display: flex; align-items: center; gap: 4px; }
   .diff-grid .big-btn.unlocked-new { animation: glow 1.6s ease 3; }
   @keyframes glow { 50% { box-shadow: 0 0 0 6px rgba(47, 95, 179, .35); } }
-  .toast { position: fixed; left: 50%; top: max(70px, calc(env(safe-area-inset-top) + 60px)); transform: translateX(-50%); background: var(--ink); color: #fff;
-    padding: 14px 20px; border-radius: 14px; font-size: 18px; z-index: 30; display: none; text-align: center; max-width: 90vw; }
+  .toast { position: fixed; left: 50%; top: max(70px, calc(env(safe-area-inset-top) + 60px)); transform: translateX(-50%); background: var(--ink); color: var(--bg);
+    padding: 14px 20px; border-radius: 14px; font-size: calc(18px * var(--k)); z-index: 30; display: none; text-align: center; max-width: 90vw; }
   .toast.active { display: block; }
   .row-links { display: flex; gap: 10px; }
-  .row-links .big-btn { font-size: 18px; min-height: 54px; }
+  .row-links .big-btn { font-size: calc(18px * var(--k)); min-height: 54px; }
 
   /* ---------- Spiel ---------- */
   #game { align-items: center; }
   .topbar { width: 100%; max-width: 620px; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; }
   .icon-btn { min-width: 48px; height: 48px; border-radius: 12px; border: 2px solid var(--btn-border); background: var(--btn);
-    font-size: 18px; font-weight: 600; padding: 0 12px; display: flex; align-items: center; gap: 6px; }
+    font-size: calc(18px * var(--k)); font-weight: 600; padding: 0 12px; display: flex; align-items: center; gap: 6px; }
   .info { text-align: center; line-height: 1.2; }
-  .info .lvl { font-size: 19px; font-weight: 700; }
-  .info .meta { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .info .lvl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: min(calc(19px * var(--k)), 5.4vw); font-weight: 700; }
+  .info .meta { font-size: min(calc(15px * var(--k)), 4.4vw); color: var(--muted); font-variant-numeric: tabular-nums; }
   .play { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 0; }
-  .board-wrap { width: min(100%, calc(100dvh - 300px), 620px); min-width: 260px; }
-  .board { width: 100%; aspect-ratio: 1; display: grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(9, 1fr);
+  .board-wrap { width: min(100%, calc(100dvh - 230px - 70px * var(--k)), 620px); min-width: 240px; flex-shrink: 0; }
+  .board { width: 100%; aspect-ratio: 1; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); grid-template-rows: repeat(9, minmax(0, 1fr));
     background: var(--card); border: 3px solid var(--thick); border-radius: 8px; overflow: hidden; container-type: inline-size; }
-  .cell { position: relative; display: flex; align-items: center; justify-content: center;
+  .cell { position: relative; overflow: hidden; line-height: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
     border-right: 1px solid var(--thin); border-bottom: 1px solid var(--thin);
-    font-size: 7.6cqw; font-weight: 500; color: var(--user); }
+    font-size: calc(7.6cqw * var(--k)); font-weight: 500; color: var(--user); }
   .cell.c2, .cell.c5 { border-right: 2.5px solid var(--thick); }
   .cell.c8 { border-right: 0; }
   .cell.r2, .cell.r5 { border-bottom: 2.5px solid var(--thick); }
@@ -100,33 +122,33 @@
   .cell.sel { background: var(--sel); }
   .cell.wrong { color: var(--wrong); }
   .cell.wrong:not(.sel) { background: var(--wrong-bg); }
-  .cell.hinted { color: var(--ok); }
+  .cell.hinted { color: var(--hint); }
   .cell.pop { animation: pop .35s ease; }
   @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
-  .notes { position: absolute; inset: 1px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
-    font-size: 3.1cqw; color: #5b5750; font-weight: 500; }
+  .notes { position: absolute; inset: 1px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); line-height: 1;
+    font-size: calc(3.1cqw * var(--k)); color: var(--muted); font-weight: 600; }
   .notes span { display: flex; align-items: center; justify-content: center; }
   .notes span.hl { color: var(--accent); font-weight: 800; }
 
   .controls { width: min(100%, 620px); display: flex; flex-direction: column; gap: 10px; }
-  .tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
   .tool { border: 2px solid var(--btn-border); background: var(--btn); border-radius: 14px; min-height: 62px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 15px; font-weight: 600; position: relative; }
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: min(calc(15px * var(--k)), 4.6vw); font-weight: 600; position: relative; padding: 0 2px; }
   .tool svg { width: 26px; height: 26px; }
-  .tool.on { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .tool .badge { position: absolute; top: 4px; right: 6px; font-size: 11px; font-weight: 800; background: #fff; color: var(--accent);
+  .tool.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .tool .badge { position: absolute; top: 4px; right: 6px; font-size: 11px; font-weight: 800; background: var(--on-accent); color: var(--accent);
     border-radius: 8px; padding: 1px 5px; display: none; }
   .tool.on .badge { display: block; }
-  .tool .count { position: absolute; top: 4px; right: 6px; min-width: 22px; height: 22px; border-radius: 11px; background: var(--accent); color: #fff;
+  .tool .count { position: absolute; top: 4px; right: 6px; min-width: 22px; height: 22px; border-radius: 11px; background: var(--accent); color: var(--on-accent);
     font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; padding: 0 5px; }
   .tool.empty { opacity: 0.45; }
   .tool.empty .count { background: var(--muted); }
-  .pad { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; }
+  .pad { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 5px; }
   .num { border: 2px solid var(--btn-border); background: var(--btn); border-radius: 12px; min-height: 64px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 30px; font-weight: 600; color: var(--accent); padding: 0; }
-  .num small { font-size: 12px; color: var(--muted); font-weight: 500; margin-top: -2px; }
+    display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: calc(30px * var(--k)); font-weight: 600; color: var(--accent); padding: 0; }
+  .num small { font-size: calc(12px * var(--k)); color: var(--muted); font-weight: 500; margin-top: -2px; }
   .num.done { visibility: hidden; }
-  .notes-on .num { color: var(--muted); font-size: 22px; }
+  .notes-on .num { color: var(--muted); font-size: calc(22px * var(--k)); }
   button:active { transform: scale(0.96); }
 
   /* Querformat (Tablet) */
@@ -137,12 +159,12 @@
     .topbar { max-width: calc(min(calc(100dvh - 90px), 58vw) + min(36vw, 380px) + 24px); }
     .tools { grid-template-columns: repeat(2, 1fr); }
     .pad { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .num { min-height: 78px; font-size: 38px; }
+    .num { min-height: 78px; font-size: calc(38px * var(--k)); }
   }
   /* Sehr kleine Handys */
   @media (max-height: 640px) and (orientation: portrait) {
-    .board-wrap { width: min(100%, calc(100dvh - 290px)); }
-    .num { min-height: 54px; font-size: 26px; }
+    .board-wrap { width: min(100%, calc(100dvh - 220px - 70px * var(--k))); }
+    .num { min-height: 54px; font-size: calc(26px * var(--k)); }
     .tool { min-height: 52px; }
   }
 
@@ -152,10 +174,10 @@
   .dialog { background: var(--card); border-radius: 22px; padding: 24px 20px; width: 100%; max-width: 420px; max-height: 90dvh; overflow-y: auto;
     display: flex; flex-direction: column; gap: 12px; box-shadow: 0 10px 40px rgba(0,0,0,.2); }
   .dialog h2 { margin: 0 0 4px; text-align: center; font-size: 26px; }
-  .dialog p { margin: 0; text-align: center; font-size: 18px; color: var(--muted); line-height: 1.4; }
+  .dialog p { margin: 0; text-align: center; font-size: calc(18px * var(--k)); color: var(--muted); line-height: 1.4; }
   .win-emoji { font-size: 64px; text-align: center; }
-  .setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 19px; padding: 10px 2px; border-bottom: 1px solid var(--btn-border); }
-  .switch { width: 62px; height: 36px; border-radius: 18px; background: #d6d0c4; border: 0; position: relative; flex-shrink: 0; transition: background .2s; }
+  .setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: calc(19px * var(--k)); padding: 10px 2px; border-bottom: 1px solid var(--btn-border); }
+  .switch { width: 62px; height: 36px; border-radius: 18px; background: var(--switch-off); border: 0; position: relative; flex-shrink: 0; transition: background .2s; }
   .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 30px; height: 30px; border-radius: 50%; background: #fff; transition: left .2s; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
   .switch.on { background: var(--ok); }
   .switch.on::after { left: 29px; }
@@ -164,7 +186,34 @@
   .stats td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
   .stats th { font-size: 14px; color: var(--muted); font-weight: 500; text-align: right; padding: 4px; }
   .stats th:first-child { text-align: left; }
-  .loading { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; font-size: 22px; background: rgba(246,241,231,.85); z-index: 20; }
+  .stat-card { border-bottom: 1px solid var(--btn-border); padding: 10px 2px; }
+  .stat-card .top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 12px; font-size: calc(19px * var(--k)); }
+  .stat-card .top span { white-space: nowrap; }
+  .stat-card .top b { font-weight: 700; }
+  .stat-card .sub { color: var(--muted); font-size: calc(15px * var(--k)); margin-top: 2px; line-height: 1.4; }
+  .stat-card.daily { background: var(--peer); border-radius: 12px; padding: 12px; border: 0; margin-bottom: 4px; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .seg button { border: 2px solid var(--btn-border); background: var(--btn); border-radius: 12px; min-height: 50px; font-weight: 700; }
+  .seg button.on { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+  .seg-label { font-size: calc(17px * var(--k)); color: var(--muted); margin: 8px 0 -4px; }
+  .swatch { display: inline-block; width: 16px; height: 16px; border-radius: 50%; vertical-align: -2px; margin-right: 6px; border: 2px solid rgba(255,255,255,.6); }
+  .name-input { width: 100%; font: inherit; font-size: calc(19px * var(--k)); padding: 12px 14px; border-radius: 12px; border: 2px solid var(--btn-border); background: var(--btn); color: var(--ink); -webkit-user-select: text; user-select: text; }
+  .daily-btn { background: var(--card); border: 2px solid var(--accent); }
+  .daily-btn.solved { border-color: var(--ok); border-style: solid; }
+  .daily-btn .tag { color: var(--accent); }
+  .daily-btn.solved .tag { color: var(--ok); }
+  .pause-cover { position: absolute; inset: 0; background: var(--card); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; z-index: 2; border-radius: 6px; }
+  .pause-cover.active { display: flex; }
+  .pause-cover p { font-size: calc(24px * var(--k)); font-weight: 700; margin: 0; }
+  .pause-cover .big-btn { width: auto; padding: 10px 40px; }
+  .board-wrap { position: relative; }
+  .topright { display: flex; gap: 8px; }
+  :root[data-fs="2"] #btn-home .lbl { display: none; }
+  .info { flex: 1; min-width: 0; }
+  .intro-step { display: flex; gap: 14px; align-items: flex-start; font-size: calc(18px * var(--k)); line-height: 1.4; }
+  .intro-step .n { flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center; font-weight: 800; }
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 15; width: 100%; height: 100%; }
+  .loading { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; font-size: 22px; background: var(--bg); opacity: .92; z-index: 20; }
   .loading.active { display: flex; }
 </style>
 </head>
@@ -179,7 +228,12 @@
       <span>9</span><span></span><span>1</span>
     </div>
     <h1>Sudoku</h1>
-    <p class="greeting" id="greeting">Ganz in Ruhe, ohne Werbung.</p>
+    <p class="greeting" id="greeting" style="display:none"></p>
+    <p class="byline" id="byline">Ganz in Ruhe, ohne Werbung.</p>
+
+    <button class="big-btn daily-btn" id="btn-daily">
+      Tagesrätsel <small class="tag" id="daily-info"></small>
+    </button>
 
     <button class="big-btn primary" id="btn-continue" style="display:none">
       Weiterspielen <small id="continue-info"></small>
@@ -207,19 +261,26 @@
   <div class="topbar">
     <button class="icon-btn" id="btn-home" aria-label="Zur Startseite">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-      Menü
+      <span class="lbl">Menü</span>
     </button>
     <div class="info">
       <div class="lvl" id="lvl">Leicht</div>
       <div class="meta" id="meta"></div>
     </div>
+    <div class="topright">
+    <button class="icon-btn" id="btn-pause" aria-label="Pause">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.5"/><rect x="14" y="4" width="4" height="16" rx="1.5"/></svg>
+    </button>
     <button class="icon-btn" id="btn-settings2" aria-label="Einstellungen">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     </button>
+    </div>
   </div>
 
   <div class="play">
-    <div class="board-wrap"><div class="board" id="board"></div></div>
+    <div class="board-wrap"><div class="board" id="board"></div>
+      <div class="pause-cover" id="pause-cover"><p>Pause</p><button class="big-btn primary" id="btn-resume">Weiterspielen</button></div>
+    </div>
     <div class="controls" id="controls">
       <div class="tools">
         <button class="tool" id="t-undo">
@@ -271,12 +332,37 @@
 <div class="overlay" id="dlg-settings">
   <div class="dialog">
     <h2>Einstellungen</h2>
+    <div class="seg-label">Dein Name (für die Begrüßung)</div>
+    <input class="name-input" id="name-input" maxlength="30" placeholder="z. B. Mama" autocomplete="off">
+    <div class="seg-label">Schriftgröße</div>
+    <div class="seg" id="seg-fs">
+      <button data-v="0" style="font-size:16px">Normal</button>
+      <button data-v="1" style="font-size:19px">Groß</button>
+      <button data-v="2" style="font-size:21px">Sehr groß</button>
+    </div>
+    <div class="seg-label">Farbe</div>
+    <div class="seg" id="seg-color">
+      <button data-v="warm"><span class="swatch" style="background:#e9dcc4"></span>Warm</button>
+      <button data-v="blue"><span class="swatch" style="background:#9cbbe6"></span>Blau</button>
+      <button data-v="green"><span class="swatch" style="background:#93c7a0"></span>Grün</button>
+    </div>
+    <div class="seg-label">Hell oder dunkel</div>
+    <div class="seg" id="seg-dark">
+      <button data-v="light">Hell</button>
+      <button data-v="dark">Dunkel</button>
+      <button data-v="auto">Automatisch</button>
+    </div>
+    <div class="seg-label">Spielhilfen</div>
     <div class="setting">Fehler rot anzeigen <button class="switch" data-set="showErrors" aria-label="Fehler rot anzeigen"></button></div>
     <div class="setting">Gleiche Zahlen markieren <button class="switch" data-set="highlightSame" aria-label="Gleiche Zahlen markieren"></button></div>
     <div class="setting">Notizen automatisch aufräumen <button class="switch" data-set="autoNotes" aria-label="Notizen automatisch aufräumen"></button></div>
     <div class="setting">Zeit anzeigen <button class="switch" data-set="showTime" aria-label="Zeit anzeigen"></button></div>
     <div class="setting">Übrige Anzahl unter Zahlen <button class="switch" data-set="showCounts" aria-label="Übrige Anzahl anzeigen"></button></div>
+    <div class="setting">Fertige Zahlen ausblenden <button class="switch" data-set="hideDone" aria-label="Fertige Zahlen ausblenden"></button></div>
+    <div class="setting">Konfetti beim Lösen <button class="switch" data-set="confetti" aria-label="Konfetti beim Lösen"></button></div>
     <button class="big-btn primary" id="settings-close">Fertig</button>
+    <button class="big-btn" id="btn-intro" style="min-height:52px;font-size:calc(18px * var(--k))">Anleitung zeigen</button>
+    <p style="font-size:14px" id="version"></p>
   </div>
 </div>
 
@@ -284,11 +370,26 @@
 <div class="overlay" id="dlg-stats">
   <div class="dialog">
     <h2>Statistik</h2>
-    <table class="stats" id="stats-table"></table>
+    <div id="stats-list"></div>
     <button class="big-btn primary" id="stats-close">Schließen</button>
   </div>
 </div>
 
+<!-- Anleitung -->
+<div class="overlay" id="dlg-intro">
+  <div class="dialog">
+    <h2 id="intro-title">So geht's</h2>
+    <div class="intro-step"><span class="n">1</span><span>Tippe auf ein leeres Feld und dann unten auf eine Zahl.</span></div>
+    <div class="intro-step"><span class="n">2</span><span>Mit „Notizen“ kannst du kleine Merkzahlen eintragen. Nochmal tippen schaltet zurück.</span></div>
+    <div class="intro-step"><span class="n">3</span><span>Falsche Zahlen werden rot. „Zurück“ macht den letzten Schritt rückgängig.</span></div>
+    <div class="intro-step"><span class="n">4</span><span>„Tipp“ füllt ein Feld für dich aus, dreimal pro Rätsel.</span></div>
+    <div class="intro-step"><span class="n">5</span><span>Jeden Tag gibt es ein neues Tagesrätsel. Wer es auch spielt, bekommt dasselbe, so könnt ihr eure Zeiten vergleichen.</span></div>
+    <div class="intro-step"><span class="n">6</span><span>Schriftgröße und Farben stellst du in den Einstellungen ein. Dein Spiel wird immer automatisch gespeichert.</span></div>
+    <button class="big-btn primary" id="intro-close">Los geht's</button>
+  </div>
+</div>
+
+<canvas id="confetti" style="display:none"></canvas>
 <div class="toast" id="toast"></div>
 <div class="loading" id="loading">Neues Rätsel wird gemischt …</div>
 
@@ -323,7 +424,14 @@ const PEERS = [...Array(81)].map((_, i) => {
 });
 const ALL = 0x3FE; // Bits 1..9
 const popcount = m => { let n = 0; while (m) { m &= m - 1; n++; } return n; };
-function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function shuffle(a, rnd = Math.random) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// Zufall mit festem Startwert: gleiches Datum = gleiches Tagesrätsel auf jedem Handy
+function seeded(str) {
+  let h = 1779033703 ^ str.length;
+  for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+  let a = h >>> 0;
+  return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
 
 // Löst per Backtracking; zählt Lösungen bis "limit". Mit random=true wird eine zufällige Lösung erzeugt.
 function solve(grid, limit, random) {
@@ -364,14 +472,14 @@ function solve(grid, limit, random) {
 // Nimmt ein geprüftes Rätsel aus der Sammlung (puzzles.js) und verwandelt es zufällig:
 // Ziffern tauschen, Zeilen/Spalten innerhalb der Blöcke und Blockreihen mischen, evtl. spiegeln.
 // Das ändert weder Lösbarkeit noch Schwierigkeit, sieht aber jedes Mal neu aus.
-function generate(diffKey) {
+function generate(diffKey, rnd = Math.random) {
   const bank = PUZZLES[diffKey], count = bank.length / 81;
   for (;;) {
-    const k = Math.floor(Math.random() * count);
+    const k = Math.floor(rnd() * count);
     const src = [...bank.substr(k * 81, 81)].map(ch => ch === "." ? 0 : +ch);
-    const map = [0, ...shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9])];
-    const order = () => shuffle([0, 1, 2]).flatMap(b => shuffle([0, 1, 2]).map(r => b * 3 + r));
-    const rows = order(), cols = order(), flip = Math.random() < 0.5;
+    const map = [0, ...shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9], rnd)];
+    const order = () => shuffle([0, 1, 2], rnd).flatMap(b => shuffle([0, 1, 2], rnd).map(r => b * 3 + r));
+    const rows = order(), cols = order(), flip = rnd() < 0.5;
     const puzzle = new Array(81);
     for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) {
       const v = src[rows[r] * 9 + cols[c]];
@@ -394,16 +502,52 @@ const KEY_GAME = "sudoku.game.v1", KEY_SET = "sudoku.settings.v1", KEY_STATS = "
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-const settings = Object.assign({ showErrors: true, highlightSame: true, autoNotes: true, showTime: true, showCounts: true }, load(KEY_SET, {}));
+const APP_VERSION = "4";
+const KEY_DAILY = "sudoku.daily.v1";
+const settings = Object.assign({ showErrors: true, highlightSame: true, autoNotes: true, showTime: true, showCounts: true,
+  hideDone: true, confetti: true, fontSize: 0, color: "warm", dark: "auto", name: "", seenIntro: false }, load(KEY_SET, {}));
 const stats = load(KEY_STATS, {});
-let game = load(KEY_GAME, null);   // {diff, puzzle, solution, values, notes, hinted, elapsed, mistakes, hints, done}
+// Zwei Spielstände: normales Spiel und Tagesrätsel. "game" ist das gerade offene.
+const slots = { normal: load(KEY_GAME, null), daily: load(KEY_DAILY, null) };
+let game = slots.normal;   // {diff, puzzle, solution, values, notes, hinted, elapsed, mistakes, hints, done, daily?}
+let paused = false;
 let history = [];
 let sel = -1;
 let notesMode = false;
 let lastTick = 0;
 let justUnlocked = [];
 
-function saveGame() { if (game) save(KEY_GAME, game); }
+function saveGame() {
+  if (!game) return;
+  if (game.daily) { slots.daily = game; save(KEY_DAILY, game); }
+  else { slots.normal = game; save(KEY_GAME, game); }
+}
+const pad2 = n => String(n).padStart(2, "0");
+const dateStr = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+const today = () => dateStr(new Date());
+const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dateStr(d); };
+// Tagesrätsel: unter der Woche Mittel, am Wochenende Schwer
+const dailyDiff = ds => { const wd = new Date(ds + "T12:00:00").getDay(); return wd === 0 || wd === 6 ? "hard" : "medium"; };
+const progress = g => Math.round(g.values.filter((v, i) => v && !g.puzzle[i]).length / g.puzzle.filter(v => !v).length * 100);
+
+/* Aussehen */
+function applyLook() {
+  const root = document.documentElement;
+  root.dataset.fs = settings.fontSize;
+  root.dataset.color = settings.color;
+  const dark = settings.dark === "dark" || (settings.dark === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+  if (dark) root.dataset.dark = ""; else delete root.dataset.dark;
+  const bg = getComputedStyle(root).getPropertyValue("--bg").trim();
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", bg);
+}
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", applyLook);
+applyLook();
+
+/* Name aus dem Link (?fuer=Mama) merken */
+try {
+  const n = new URLSearchParams(location.search).get("fuer");
+  if (n) { settings.name = n.trim().slice(0, 30); save(KEY_SET, settings); }
+} catch {}
 
 /* =========================================================
    Oberfläche
@@ -452,14 +596,27 @@ function updateHome() {
       b.innerHTML = `${D.name}<small>${LOCK_SVG} noch ${left} × ${DIFFS[D.prev].name}</small>`;
     }
   });
-  const hasGame = game && !game.done;
+  const ng = slots.normal, hasGame = ng && !ng.done;
   $("btn-continue").style.display = hasGame ? "" : "none";
-  if (hasGame) {
-    // Nur selbst eingetragene Zahlen zählen, nicht die vorgegebenen
-    const open = game.puzzle.filter(v => !v).length;
-    const own = game.values.filter((v, i) => v && !game.puzzle[i]).length;
-    $("continue-info").textContent = `${DIFFS[game.diff].name} · ${Math.round(own / open * 100)} % ausgefüllt`;
-  }
+  // Nur selbst eingetragene Zahlen zählen, nicht die vorgegebenen
+  if (hasGame) $("continue-info").textContent = `${DIFFS[ng.diff].name} · ${progress(ng)} % ausgefüllt`;
+
+  // Tagesrätsel
+  const dg = slots.daily, td = today();
+  const dname = DIFFS[dailyDiff(td)].name;
+  let info;
+  if (dg && dg.daily === td && dg.done) info = `Heute geschafft: ${fmtTime(dg.elapsed)} · ${dg.mistakes} Fehler`;
+  else if (dg && dg.daily === td) info = `${dname} · ${progress(dg)} % ausgefüllt`;
+  else info = `${dname} · heute noch offen`;
+  $("daily-info").textContent = info;
+  $("btn-daily").classList.toggle("solved", !!(dg && dg.daily === td && dg.done));
+
+  // Begrüßung
+  const name = settings.name, now = new Date(), m = now.getMonth(), d = now.getDate();
+  const xmas = (m === 11 && d >= 20) || (m === 0 && d <= 6);
+  $("greeting").style.display = name ? "" : "none";
+  $("greeting").textContent = xmas ? `Frohe Weihnachten, ${name}!` : `Schön, dass du da bist, ${name}!`;
+  $("byline").textContent = name ? "Von Luca · ganz ohne Werbung" : "Ganz in Ruhe, ohne Werbung.";
 }
 
 function render() {
@@ -498,12 +655,14 @@ function render() {
   }
   padBtns.forEach((b, k) => {
     const d = k + 1;
-    b.classList.toggle("done", counts[d] >= 9);
+    b.classList.toggle("done", settings.hideDone && counts[d] >= 9);
     b.querySelector("small").textContent = settings.showCounts ? 9 - counts[d] : "";
   });
   $("controls").classList.toggle("notes-on", notesMode);
   $("t-notes").classList.toggle("on", notesMode);
-  $("lvl").textContent = DIFFS[game.diff].name;
+  $("lvl").textContent = game.daily ? "Tagesrätsel" : DIFFS[game.diff].name;
+  $("pause-cover").classList.toggle("active", paused);
+  $("btn-pause").style.visibility = game.done ? "hidden" : "visible";
   const hintsLeft = Math.max(0, MAX_HINTS - (game.hints || 0));
   $("hint-count").textContent = hintsLeft;
   $("t-hint").classList.toggle("empty", hintsLeft === 0);
@@ -513,36 +672,58 @@ function render() {
 function updateMeta() {
   if (!game) return;
   const parts = [];
+  if (game.daily) parts.push(DIFFS[game.diff].name);
   if (settings.showTime) parts.push(fmtTime(game.elapsed));
-  if (settings.showErrors) parts.push(`Fehler: ${game.mistakes}`);
-  $("meta").textContent = parts.join("  ·  ");
+  if (settings.showErrors) parts.push(`${game.mistakes} Fehler`);
+  $("meta").textContent = parts.join(" · ");
 }
 
 /* =========================================================
    Spielaktionen
    ========================================================= */
+function statFor(k) { return stats[k] = Object.assign({ started: 0, solved: 0, best: null, time: 0, timed: 0, streak: 0, bestStreak: 0 }, stats[k] || {}); }
+
+function openGame(g) {
+  game = g; history = []; sel = -1; notesMode = false; paused = false;
+  for (const el of cells) el.dataset.v = "";
+  show("game"); render();
+  lastTick = performance.now();
+}
+
 function newGame(diff) {
   $("loading").classList.add("active");
   $("toast").classList.remove("active");
   setTimeout(() => {
+    // Ein angefangenes Spiel abzubrechen beendet die Serie dieser Stufe
+    const old = slots.normal;
+    if (old && !old.done && old.values.some((v, i) => v && !old.puzzle[i])) statFor(old.diff).streak = 0;
     const { puzzle, solution } = generate(diff);
-    game = { diff, puzzle, solution, values: puzzle.slice(), notes: new Array(81).fill(0),
-             hinted: new Array(81).fill(0), elapsed: 0, mistakes: 0, hints: 0, done: false };
-    history = []; sel = -1; notesMode = false;
-    stats[diff] = stats[diff] || { started: 0, solved: 0, best: null };
-    stats[diff].started++;
+    const g = { diff, puzzle, solution, values: puzzle.slice(), notes: new Array(81).fill(0),
+                hinted: new Array(81).fill(0), elapsed: 0, mistakes: 0, hints: 0, done: false };
+    statFor(diff).started++;
     save(KEY_STATS, stats);
-    saveGame();
+    game = g; saveGame();
     $("loading").classList.remove("active");
-    for (const el of cells) el.dataset.v = "";
-    show("game");
-    render();
-    lastTick = performance.now();
+    openGame(g);
   }, 30);
 }
 
+function startDaily() {
+  const td = today(), dg = slots.daily;
+  if (dg && dg.daily === td) {
+    if (dg.done) { toast(`Heute schon geschafft in ${fmtTime(dg.elapsed)}. Morgen gibt es ein neues!`); return; }
+    openGame(dg); return;
+  }
+  const diff = dailyDiff(td);
+  const { puzzle, solution } = generate(diff, seeded("tagesraetsel-" + td));
+  const g = { diff, daily: td, puzzle, solution, values: puzzle.slice(), notes: new Array(81).fill(0),
+              hinted: new Array(81).fill(0), elapsed: 0, mistakes: 0, hints: 0, done: false };
+  game = g; saveGame();
+  openGame(g);
+}
+
 function select(i) {
-  if (!game || game.done) return;
+  if (!game || game.done || paused) return;
   sel = i;
   render();
 }
@@ -562,7 +743,7 @@ function setValue(i, d, isHint) {
 }
 
 function input(d) {
-  if (!game || game.done || sel < 0 || game.puzzle[sel]) return;
+  if (!game || game.done || paused || sel < 0 || game.puzzle[sel]) return;
   if (game.values[sel] && game.values[sel] === game.solution[sel] && game.hinted[sel]) return;
   if (notesMode) {
     if (game.values[sel]) return;
@@ -576,7 +757,7 @@ function input(d) {
 }
 
 function erase() {
-  if (!game || game.done || sel < 0 || game.puzzle[sel]) return;
+  if (!game || game.done || paused || sel < 0 || game.puzzle[sel]) return;
   if (!game.values[sel] && !game.notes[sel]) return;
   history.push(snapshot([sel]));
   game.values[sel] = 0; game.notes[sel] = 0; game.hinted[sel] = 0;
@@ -584,7 +765,7 @@ function erase() {
 }
 
 function undo() {
-  if (!game || game.done || !history.length) return;
+  if (!game || game.done || paused || !history.length) return;
   const snap = history.pop();
   for (const s of snap) { game.values[s.i] = s.v; game.notes[s.i] = s.n; game.hinted[s.i] = s.h; }
   sel = snap[0].i;
@@ -593,7 +774,7 @@ function undo() {
 
 const MAX_HINTS = 3;
 function hint() {
-  if (!game || game.done) return;
+  if (!game || game.done || paused) return;
   if (game.hints >= MAX_HINTS) { toast("Für dieses Rätsel sind alle 3 Tipps verbraucht."); return; }
   let i = sel;
   if (i < 0 || game.values[i] === game.solution[i]) {
@@ -621,37 +802,86 @@ function afterChange() {
 function win() {
   game.done = true;
   sel = -1;
-  const lockedBefore = Object.keys(DIFFS).filter(k => !isUnlocked(k));
-  const s = stats[game.diff] = stats[game.diff] || { started: 0, solved: 0, best: null };
-  s.solved++;
-  justUnlocked = lockedBefore.filter(k => isUnlocked(k));
-  const newBest = game.hints === 0 && (s.best == null || game.elapsed < s.best);
-  if (newBest) s.best = Math.floor(game.elapsed);
+  let txt;
+  if (game.daily) {
+    const s = stats.daily = Object.assign({ solved: 0, streak: 0, bestStreak: 0, best: null, last: null }, stats.daily || {});
+    if (s.last !== game.daily) {
+      s.solved++;
+      s.streak = s.last === yesterday() ? s.streak + 1 : 1;
+      s.bestStreak = Math.max(s.bestStreak, s.streak);
+      s.last = game.daily;
+      if (s.best == null || game.elapsed < s.best) s.best = Math.floor(game.elapsed);
+    }
+    txt = `Tagesrätsel gelöst in ${fmtTime(game.elapsed)} mit ${game.mistakes} ${game.mistakes === 1 ? "Fehler" : "Fehlern"}` +
+          (game.hints ? ` und ${game.hints} ${game.hints === 1 ? "Tipp" : "Tipps"}` : "") + ". Vergleicht eure Zeiten!" +
+          (s.streak > 1 ? ` Schon ${s.streak} Tage am Stück.` : "");
+    $("win-new").style.display = "none";
+  } else {
+    const lockedBefore = Object.keys(DIFFS).filter(k => !isUnlocked(k));
+    const s = statFor(game.diff);
+    s.solved++;
+    s.time += game.elapsed; s.timed++;
+    s.streak++; s.bestStreak = Math.max(s.bestStreak, s.streak);
+    justUnlocked = lockedBefore.filter(k => isUnlocked(k));
+    const newBest = game.hints === 0 && (s.best == null || game.elapsed < s.best);
+    if (newBest) s.best = Math.floor(game.elapsed);
+    txt = `${DIFFS[game.diff].name} gelöst in ${fmtTime(game.elapsed)}.`;
+    if (newBest && s.solved > 1) txt += " Neue Bestzeit!";
+    txt += ` Insgesamt schon ${s.solved} × ${DIFFS[game.diff].name} gelöst.`;
+    if (justUnlocked.length) txt += ` Neu freigeschaltet: ${justUnlocked.map(k => DIFFS[k].name).join(", ")}!`;
+    else {
+      const next = Object.keys(DIFFS).find(k => DIFFS[k].prev === game.diff && !isUnlocked(k));
+      if (next) { const left = DIFFS[next].need - s.solved; txt += ` Noch ${left} × ${DIFFS[game.diff].name}, dann ist ${DIFFS[next].name} frei.`; }
+    }
+    $("win-new").style.display = "";
+  }
   save(KEY_STATS, stats);
   saveGame();
   render();
-  let txt = `${DIFFS[game.diff].name} gelöst in ${fmtTime(game.elapsed)}.`;
-  if (newBest && s.solved > 1) txt += " Neue Bestzeit!";
-  txt += ` Insgesamt schon ${s.solved} × ${DIFFS[game.diff].name} gelöst.`;
-  if (justUnlocked.length) txt += ` Neu freigeschaltet: ${justUnlocked.map(k => DIFFS[k].name).join(", ")}!`;
-  else {
-    const next = Object.keys(DIFFS).find(k => DIFFS[k].prev === game.diff && !isUnlocked(k));
-    if (next) { const left = DIFFS[next].need - s.solved; txt += ` Noch ${left} × ${DIFFS[game.diff].name}, dann ist ${DIFFS[next].name} frei.`; }
-  }
   $("win-text").textContent = txt;
-  setTimeout(() => openDlg("dlg-win"), 500);
+  if (settings.confetti) confetti();
+  setTimeout(() => openDlg("dlg-win"), settings.confetti ? 900 : 500);
+}
+
+/* Konfetti */
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = $("confetti"), ctx = cv.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1);
+  cv.style.display = "block";
+  const W = cv.width = innerWidth * dpr, H = cv.height = innerHeight * dpr;
+  const colors = ["#e74c3c", "#f1c40f", "#2ecc71", "#3498db", "#9b59b6", "#ff8c42"];
+  const parts = [...Array(140)].map(() => ({
+    x: W / 2 + (Math.random() - 0.5) * W * 0.3, y: H * 0.45,
+    vx: (Math.random() - 0.5) * 16 * dpr, vy: (-Math.random() * 18 - 6) * dpr,
+    s: (6 + Math.random() * 6) * dpr, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3,
+    c: colors[(Math.random() * colors.length) | 0],
+  }));
+  const t0 = performance.now();
+  (function frame(now) {
+    const t = now - t0;
+    ctx.clearRect(0, 0, W, H);
+    for (const p of parts) {
+      p.vy += 0.45 * dpr; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+      ctx.globalAlpha = Math.max(0, 1 - t / 3000);
+      ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore();
+    }
+    if (t < 3000) requestAnimationFrame(frame); else { ctx.clearRect(0, 0, W, H); cv.style.display = "none"; }
+  })(t0);
 }
 
 /* Zeit */
 setInterval(() => {
   const now = performance.now();
-  const active = game && !game.done && $("game").classList.contains("active") && !document.hidden &&
+  const active = game && !game.done && !paused && $("game").classList.contains("active") && !document.hidden &&
                  !document.querySelector(".overlay.active");
   if (active && lastTick) { game.elapsed += (now - lastTick) / 1000; updateMeta(); }
   lastTick = now;
 }, 1000);
 setInterval(() => { if (game && !game.done) saveGame(); }, 10000);
 document.addEventListener("visibilitychange", () => { if (document.hidden) saveGame(); lastTick = performance.now(); });
+$("btn-pause").onclick = () => { paused = true; sel = -1; render(); };
+$("btn-resume").onclick = () => { paused = false; lastTick = performance.now(); render(); };
 
 /* =========================================================
    Knöpfe
@@ -664,12 +894,14 @@ document.querySelectorAll("[data-diff]").forEach(b => b.addEventListener("click"
     toast(`${D.name} wird frei, wenn du noch ${left} × ${DIFFS[D.prev].name} gelöst hast.`);
     return;
   }
-  if (game && !game.done && game.values.some((v, i) => v && !game.puzzle[i])) { pendingDiff = diff; openDlg("dlg-confirm"); }
+  const ng = slots.normal;
+  if (ng && !ng.done && ng.values.some((v, i) => v && !ng.puzzle[i])) { pendingDiff = diff; openDlg("dlg-confirm"); }
   else newGame(diff);
 }));
 $("confirm-yes").onclick = () => { closeDlg("dlg-confirm"); newGame(pendingDiff); };
-$("confirm-no").onclick = () => { closeDlg("dlg-confirm"); show("game"); render(); };
-$("btn-continue").onclick = () => { history = []; sel = -1; for (const el of cells) el.dataset.v = ""; show("game"); render(); lastTick = performance.now(); };
+$("confirm-no").onclick = () => { closeDlg("dlg-confirm"); openGame(slots.normal); };
+$("btn-continue").onclick = () => openGame(slots.normal);
+$("btn-daily").onclick = startDaily;
 $("btn-home").onclick = () => { saveGame(); show("home"); };
 $("t-undo").onclick = undo;
 $("t-erase").onclick = erase;
@@ -693,23 +925,45 @@ document.querySelectorAll("[data-set]").forEach(s => s.addEventListener("click",
   for (const el of cells) el.dataset.v = "";
   render();
 }));
-$("btn-settings").onclick = $("btn-settings2").onclick = () => { syncSwitches(); openDlg("dlg-settings"); };
+function syncSegs() {
+  for (const [id, key] of [["seg-fs", "fontSize"], ["seg-color", "color"], ["seg-dark", "dark"]])
+    $(id).querySelectorAll("button").forEach(b => b.classList.toggle("on", String(settings[key]) === b.dataset.v));
+}
+for (const [id, key, num] of [["seg-fs", "fontSize", true], ["seg-color", "color"], ["seg-dark", "dark"]])
+  $(id).querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    settings[key] = num ? +b.dataset.v : b.dataset.v;
+    save(KEY_SET, settings); syncSegs(); applyLook();
+  }));
+$("name-input").addEventListener("input", e => { settings.name = e.target.value.trim().slice(0, 30); save(KEY_SET, settings); updateHome(); });
+$("version").textContent = "Version " + APP_VERSION;
+$("btn-settings").onclick = $("btn-settings2").onclick = () => { syncSwitches(); syncSegs(); $("name-input").value = settings.name; openDlg("dlg-settings"); };
+$("btn-intro").onclick = () => { closeDlg("dlg-settings"); openDlg("dlg-intro"); };
+$("intro-close").onclick = () => { closeDlg("dlg-intro"); settings.seenIntro = true; save(KEY_SET, settings); };
 $("settings-close").onclick = () => closeDlg("dlg-settings");
 
 $("btn-stats").onclick = () => {
-  let html = "<tr><th></th><th>Gelöst</th><th>Bestzeit</th></tr>";
+  const dy = stats.daily || {};
+  let html = `<div class="stat-card daily"><div class="top"><b>Tagesrätsel</b><span>${dy.solved || 0} ${dy.solved === 1 ? "Tag" : "Tage"} gelöst</span></div>
+    <div class="sub">Serie ${dy.streak && (dy.last === today() || dy.last === yesterday()) ? dy.streak : 0} Tage (beste ${dy.bestStreak || 0})` +
+    (dy.best != null ? ` · Bestzeit ${fmtTime(dy.best)}` : "") + `</div></div>`;
   for (const [k, D] of Object.entries(DIFFS)) {
     const s = stats[k] || {};
-    html += `<tr><td>${D.name}</td><td>${s.solved || 0}</td><td>${s.best != null ? fmtTime(s.best) : "–"}</td></tr>`;
+    const parts = [];
+    parts.push(`Bestzeit ${s.best != null ? fmtTime(s.best) : "–"}`);
+    if (s.timed) parts.push(`Schnitt ${fmtTime(s.time / s.timed)}`);
+    parts.push(`Serie ${s.streak || 0} (beste ${s.bestStreak || 0})`);
+    html += `<div class="stat-card"><div class="top"><b>${D.name}</b><span>${s.solved || 0} gelöst</span></div>
+      <div class="sub">${isUnlocked(k) ? parts.join(" · ") : "Noch gesperrt"}</div></div>`;
   }
-  $("stats-table").innerHTML = html;
+  html += `<p style="font-size:14px;margin-top:8px">Serie: gelöste Rätsel hintereinander, ohne eins abzubrechen. Bestzeit zählt nur ohne Tipps.</p>`;
+  $("stats-list").innerHTML = html;
   openDlg("dlg-stats");
 };
 $("stats-close").onclick = () => closeDlg("dlg-stats");
 
 /* Tastatur (für Tablets mit Tastatur oder Computer) */
 document.addEventListener("keydown", e => {
-  if (!$("game").classList.contains("active") || document.querySelector(".overlay.active")) return;
+  if (!$("game").classList.contains("active") || document.querySelector(".overlay.active") || paused) return;
   if (e.key >= "1" && e.key <= "9") input(+e.key);
   else if (e.key === "Backspace" || e.key === "Delete" || e.key === "0") erase();
   else if (e.key.toLowerCase() === "n") { notesMode = !notesMode; render(); }
@@ -738,6 +992,7 @@ document.querySelector(".logo").addEventListener("click", () => {
 
 /* Start */
 updateHome();
+if (!settings.seenIntro) openDlg("dlg-intro");
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
